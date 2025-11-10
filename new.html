@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"  content="width=device-width,  initial-scale=1.0"/>
+  <title>EduConnect - Learn Smarter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+    <img src="./logo.jpg" alt="Logo"/>
+      Edu  Connect 
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Courses</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Learn Smarter. Grow Faster.</h1>
+    <p>Join thousands of learners and unlock your potential with expert-led online courses and interactive learning experiences.</p>
+    <button>Explore Courses</button>
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <img src="https://cdn-icons-png.flaticon.com/512/2920/2920322.png" alt="Expert Instructors" />
+      <h3>Expert Instructors</h3>
+      <p>Learn from industry experts and gain real-world knowledge.</p>
+    </div>
+
+    <div class="feature">
+      <img src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png" alt="Interactive Learning" />
+      <h3>Interactive Learning</h3>
+      <p>Engage with quizzes, live sessions, and peer discussions.</p>
+    </div>
+
+    <div class="feature">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Certificates" />
+      <h3>Certified Courses</h3>
+      <p>Receive verified certificates upon course completion.</p>
+    </div>
+  </section>
+
+  <section class="courses">
+    <h2>Popular Courses</h2>
+    <div class="course-list">
+      <div class="course">
+        <img src="https://images.unsplash.com/photo-1581090700227-1e37b190418e?auto=format&fit=crop&w=800&q=80" alt="AI" />
+        <div class="info">
+          <h3>Artificial Intelligence Basics</h3>
+          <p>Understand the core concepts of AI and how it's transforming industries.</p>
+        </div>
+      </div>
+      <div class="course">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" alt="UIUX" />
+        <div class="info">
+          <h3>UI/UX Design Principles</h3>
+          <p>Learn to create beautiful, user-centered designs for digital products.</p>
+        </div>
+      </div>
+      <div class="course">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Web Dev" />
+        <div class="info">
+          <h3>Web Development</h3>
+          <p>Master front-end and back-end development to build modern web apps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Job Scheduling Feature ================= -->
+<section id="scheduler" style="padding:60px 20px;background:#f7f9fc;">
+  <h2 style="text-align:center;margin-bottom:8px;">Smart Course Scheduler</h2>
+  <p style="text-align:center;color:#546e7a;margin:0 0 24px;">
+    Plan your week smartly! The algorithm schedules courses to maximize your total learning score within limited days.
+  </p>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center;margin-bottom:20px;">
+    <label style="display:flex;align-items:center;gap:8px;">
+      <span>Days Available:</span>
+      <input id="daysInput" type="number" min="1" value="5"
+             style="padding:10px 12px;border:1px solid #e0e0e0;border-radius:8px;width:120px;">
+    </label>
+    <button id="scheduleBtn"
+      style="padding:12px 18px;background:#4a73d9;color:#fff;border:none;border-radius:10px;cursor:pointer;">
+      Generate Schedule
+    </button>
+  </div>
+
+  <div id="scheduleSummary" style="text-align:center;margin-bottom:16px;color:#37474f;"></div>
+  <div id="scheduleResults"
+       style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;max-width:1100px;margin:0 auto;">
+  </div>
+</section>
+<!-- ================= End Job Scheduling Feature ================= -->
+
+
+  <footer>
+    <p>© 2025 EduConnect | MCA AI ML Project</p>
+    <br>
+     <iframe class="ii"
+  width="100%"
+  height="600px"
+  frameborder="0"
+  style="border-radius: 10px;"
+  src="https://denser.ai/u/embed/chatbot_a8zohm5c3yslwp3qh3kvq">
+</iframe>
+  </footer>
+
+  <script>
+    // Simple smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+    // ---------- Courses as "Jobs" ----------
+const COURSES = [
+  { id: 1, title: "AI Fundamentals", profit: 100, deadline: 2, img: "https://images.unsplash.com/photo-1581090700227-1e37b190418e?auto=format&fit=crop&w=800&q=80" },
+  { id: 2, title: "Web Development", profit: 80, deadline: 3, img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" },
+  { id: 3, title: "UI/UX Design", profit: 60, deadline: 1, img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" },
+  { id: 4, title: "Machine Learning", profit: 90, deadline: 2, img: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=800&q=80" },
+  { id: 5, title: "Cloud Computing", profit: 70, deadline: 3, img: "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=80" },
+  { id: 6, title: "Data Science", profit: 120, deadline: 4, img: "https://images.unsplash.com/photo-1518182170547-5f7f2c2a53f0?auto=format&fit=crop&w=800&q=80" },
+  { id: 7, title: "Cybersecurity", profit: 60, deadline: 1, img: "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=800&q=80" }
+];
+
+// ---------- Job Scheduling Algorithm ----------
+function jobScheduling(courses, maxDays) {
+  // Sort by profit descending
+  courses.sort((a, b) => b.profit - a.profit);
+  const slots = Array(maxDays).fill(false);
+  const result = Array(maxDays).fill(null);
+  let totalProfit = 0;
+
+  for (const course of courses) {
+    for (let j = Math.min(maxDays, course.deadline) - 1; j >= 0; j--) {
+      if (!slots[j]) {
+        slots[j] = true;
+        result[j] = course;
+        totalProfit += course.profit;
+        break;
+      }
+    }
+  }
+
+  return { result: result.filter(Boolean), totalProfit };
+}
+
+// ---------- UI ----------
+const btn = document.getElementById("scheduleBtn");
+const daysInput = document.getElementById("daysInput");
+const outputDiv = document.getElementById("scheduleResults");
+const summary = document.getElementById("scheduleSummary");
+
+btn.addEventListener("click", () => {
+  const days = Number(daysInput.value);
+  const { result, totalProfit } = jobScheduling([...COURSES], days);
+
+  summary.innerHTML = `Scheduled <strong>${result.length}</strong> course(s) within <strong>${days}</strong> days. 
+  Total learning score: <strong>${totalProfit}</strong>`;
+
+  outputDiv.innerHTML = "";
+  if (!result.length) {
+    outputDiv.innerHTML = `<div style="text-align:center;color:#777;">No courses could be scheduled.</div>`;
+    return;
+  }
+
+  for (const course of result) {
+    const card = document.createElement("div");
+    card.style.cssText = `
+      background:#fff;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.06);
+      overflow:hidden;display:flex;flex-direction:column;
+    `;
+    card.innerHTML = `
+      <img src="${course.img}" alt="${course.title}" style="width:100%;height:150px;object-fit:cover;">
+      <div style="padding:14px 16px;">
+        <h3 style="margin:0 0 6px;font-size:18px;">${course.title}</h3>
+        <p style="margin:0;color:#607d8b;">Deadline: Day ${course.deadline}</p>
+        <p style="margin:4px 0;color:#37474f;">Profit: ${course.profit}</p>
+      </div>
+    `;
+    outputDiv.appendChild(card);
+  }
+});
+
+  </script>
+
+  <script type="module">
+  import Chatbot from "https://cdn.jsdelivr.net/npm/@denserai/embed-chat@1/dist/web.min.js";
+  Chatbot.init({
+    chatbotId: "chatbot_a8zohm5c3yslwp3qh3kvq",
+  });
+</script> 
+</body>
+</html>
